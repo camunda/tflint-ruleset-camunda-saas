@@ -5,7 +5,12 @@
   // `camunda/renovate-config` (the shared org preset) is internal-only and,
   // as far as we could tell, only ever consumed by internal repos. Rather
   // than depend on it, everything relevant is inlined below.
-  "extends": ["config:recommended"],
+  "extends": [
+    "config:recommended",
+    // Keep GitHub Actions pinned to full commit SHAs (version kept as a
+    // trailing comment) so a moved or re-tagged action cannot change CI.
+    "helpers:pinGitHubActionDigests",
+  ],
 
   "dependencyDashboard": true,
 
